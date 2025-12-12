@@ -1,0 +1,59 @@
+﻿<Window x:Class="XmlDateManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Работа с датами (XML)" 
+        Height="500" Width="700"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnCreateXml" Content="Создать XML" Click="BtnCreateXml_Click" 
+                    Width="100" Margin="0,0,5,0"/>
+            <Button x:Name="btnLoadXml" Content="Загрузить" Click="BtnLoadXml_Click" 
+                    Width="80" Margin="0,0,5,0"/>
+            <Button x:Name="btnSaveXml" Content="Сохранить" Click="BtnSaveXml_Click" 
+                    Width="80" Margin="0,0,10,0"/>
+
+            <Label Content="Поиск:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtSearch" Width="120" TextChanged="TxtSearch_TextChanged"/>
+        </StackPanel>
+
+        <!-- Список дат -->
+        <ListView Grid.Row="1" x:Name="listViewDates" Margin="0,0,0,10" 
+                  SelectionChanged="ListViewDates_SelectionChanged">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="День" Width="60" DisplayMemberBinding="{Binding Day}"/>
+                    <GridViewColumn Header="Месяц" Width="70" DisplayMemberBinding="{Binding Month}"/>
+                    <GridViewColumn Header="Год" Width="80" DisplayMemberBinding="{Binding Year}"/>
+                    <GridViewColumn Header="Дата" Width="100" DisplayMemberBinding="{Binding}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Форма ввода (только день, месяц, год) -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Label Content="День:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="txtDay" Width="50" Margin="0,0,10,0"/>
+
+            <Label Content="Месяц:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="txtMonth" Width="50" Margin="0,0,10,0"/>
+
+            <Label Content="Год:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="txtYear" Width="70" Margin="0,0,70,0"/>
+
+            <Button x:Name="btnAdd" Content="Добавить" Click="BtnAdd_Click" Width="80"/>
+            <Button x:Name="btnUpdate" Content="Обновить" Click="BtnUpdate_Click" 
+                    Width="80" Margin="10,0,0,0" IsEnabled="False"/>
+            <Button x:Name="btnDelete" Content="Удалить" Click="BtnDelete_Click" 
+                    Width="80" Margin="10,0,0,0" IsEnabled="False" RenderTransformOrigin="0.512,0.548"/>
+        </StackPanel>
+    </Grid>
+</Window>
